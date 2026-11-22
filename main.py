@@ -1,11 +1,30 @@
-from appliances import Fridge, AirConditioner
+choice = ""
 
-fridge1 = Fridge("Bosch Fridge", 24, 0.15)
+while choice != "5":
 
-ac1 = AirConditioner("Hisense AC", 8, 1.2)
+    print("\nHOME ENERGY MONITOR")
+    print("1. Add Appliance")
+    print("2. View Appliances")
+    print("3. Search Appliance")
+    print("4. Update Appliance")
+    print("5. Exit")
 
-fridge1.display_info()
+    choice = input("Enter your choice: ")
 
-print()
+    if choice == "1":
+        print("Add Appliance")
 
-ac1.display_info()
+    elif choice == "2":
+        print("View Appliances")
+
+    elif choice == "3":
+        print("Search Appliance")
+
+    elif choice == "4":
+        print("Update Appliance")
+
+    elif choice == "5":
+        print("See you!") 
+
+    else:
+        print("Invalid choice. Please try again.")                   
