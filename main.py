@@ -1,3 +1,7 @@
+from appliances import Fridge, AirConditioner
+
+appliances = []
+
 choice = ""
 
 while choice != "5":
@@ -12,7 +16,38 @@ while choice != "5":
     choice = input("Enter your choice: ")
 
     if choice == "1":
-        print("Add Appliance")
+
+        print("1. Fridge")
+        print("2. Air Conditioner")
+
+        applianceType = input("Choose appliance type: ")
+
+        if applianceType == "1":
+
+            name = input("Enter appliance name: ")
+            hoursUsed = float(input("Enter hours used: "))
+            powerRating = float(input("Enter power rating: "))
+
+            fridge = Fridge(name, hoursUsed, powerRating)
+
+            appliances.append(fridge)
+
+            print("Fridge added.")
+
+        elif applianceType == "2":
+
+            name = input("Enter appliance name: ")
+            hoursUsed = float(input("Enter hours used: "))
+            powerRating = float(input("Enter power rating: "))
+
+            ac = AirConditioner(name, hoursUsed, powerRating)
+
+            appliances.append(ac)
+
+            print("Air Conditioner added.")
+
+        else:
+            print("Invalid appliance type. Please try again")
 
     elif choice == "2":
         print("View Appliances")
@@ -24,7 +59,7 @@ while choice != "5":
         print("Update Appliance")
 
     elif choice == "5":
-        print("See you!") 
+        print("See you!")
 
     else:
-        print("Invalid choice. Please try again.")                   
+        print("Invalid choice.")
