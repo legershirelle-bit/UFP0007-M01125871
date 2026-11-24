@@ -77,7 +77,25 @@ while choice != "5":
             print("Appliance not found.")
 
     elif choice == "4":
-        print("Update Appliance")
+
+        name = input("Enter appliance name to update: ")
+
+        found = False
+
+        for appliance in appliances:
+
+            if appliance.get_name() == name:
+                hoursUsed = float(input("Enter new hours used: "))
+                powerRating = float(input("Enter new power rating: "))
+
+                appliance.set_hours_used(hoursUsed)
+                appliance.set_power_rating(powerRating)
+
+                print("Appliance updated.")
+                found = True
+
+        if not found:
+            print("Appliance not found.")
 
     elif choice == "5":
         print("See you!")
