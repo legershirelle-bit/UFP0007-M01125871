@@ -47,19 +47,34 @@ while choice != "5":
             print("Air Conditioner added.")
 
         else:
-            print("Invalid appliance type. Please try again")
+            print("Invalid appliance type. Please try again.")
 
     elif choice == "2":
+
         if len(appliances) == 0:
             print("No appliances added yet.")
+
         else:
             print("Appliances:")
+
             for appliance in appliances:
                 appliance.display_info()
                 print()
 
     elif choice == "3":
-        print("Search Appliance")
+
+        name = input("Enter appliance name to search: ")
+
+        found = False
+
+        for appliance in appliances:
+
+            if appliance.get_name() == name:
+                appliance.display_info()
+                found = True
+
+        if not found:
+            print("Appliance not found.")
 
     elif choice == "4":
         print("Update Appliance")
@@ -69,3 +84,4 @@ while choice != "5":
 
     else:
         print("Invalid choice.")
+ 

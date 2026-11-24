@@ -5,6 +5,9 @@ class Appliance:
         self.__hours_used = hours_used
         self.__power_rating = power_rating
 
+    def get_name(self):
+        return self.__name
+        
     def calculate_energy(self):
         return self.__hours_used * self.__power_rating
 
