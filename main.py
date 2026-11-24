@@ -50,7 +50,13 @@ while choice != "5":
             print("Invalid appliance type. Please try again")
 
     elif choice == "2":
-        print("View Appliances")
+        if len(appliances) == 0:
+            print("No appliances added yet.")
+        else:
+            print("Appliances:")
+            for appliance in appliances:
+                appliance.display_info()
+                print()
 
     elif choice == "3":
         print("Search Appliance")
