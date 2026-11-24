@@ -4,14 +4,15 @@ appliances = []
 
 choice = ""
 
-while choice != "5":
+while choice != "6":
 
     print("\nHOME ENERGY MONITOR")
     print("1. Add Appliance")
     print("2. View Appliances")
     print("3. Search Appliance")
     print("4. Update Appliance")
-    print("5. Exit")
+    print("5. Calculate Energy Consumption")
+    print("6. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -98,6 +99,17 @@ while choice != "5":
             print("Appliance not found.")
 
     elif choice == "5":
+
+        if len(appliances) == 0:
+            print("No appliances added yet.")
+
+        else:
+            for appliance in appliances:
+                energyConsumption = appliance.calculate_energy()
+
+                print(appliance.get_name(), "-", energyConsumption, "kWh")
+
+    elif choice == "6":
         print("See you!")
 
     else:
