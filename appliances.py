@@ -14,6 +14,12 @@ class Appliance:
     def set_power_rating(self, power_rating):
         self.__power_rating = power_rating
 
+    def get_hours_used(self):
+       return self.__hours_used
+
+    def get_power_rating(self):
+       return self.__power_rating
+
     def calculate_energy(self):
         return self.__hours_used * self.__power_rating
 

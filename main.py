@@ -1,7 +1,30 @@
 import csv
 from appliances import Fridge, AirConditioner
+def load_data():
+    loaded_appliances = []
 
-appliances = []
+    try:
+        with open("data.csv", mode="r", newline="") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                appliance_type = row[0]
+                name = row[1]
+                if appliance_type == "Fridge":
+                    hoursUsed = float(row[2])
+                    powerRating = float(row[3])
+                    loaded_appliances.append(Fridge(name, hoursUsed, powerRating))
+
+                elif appliance_type == "Air Conditioner":
+                    hoursUsed = float(row[2])
+                    powerRating = float(row[3])
+                    loaded_appliances.append(AirConditioner(name, hoursUsed, powerRating))
+
+    except FileNotFoundError:
+        pass # If the file doesn't exist, just return an empty list
+    return loaded_appliances
+
+appliances = load_data()
+
 def save_data():
     with open("data.csv", mode="w", newline="") as file:
         
@@ -9,9 +32,10 @@ def save_data():
 
         for appliance in appliances:
             if isinstance(appliance, Fridge):
-                writer.writerow(["Fridge", appliance.get_name()])
+                writer.writerow(["Fridge", appliance.get_name(), appliance.get_hours_used(), appliance.get_power_rating()])
+    
             elif isinstance(appliance, AirConditioner):
-                writer.writerow(["Air Conditioner", appliance.get_name()])
+                writer.writerow(["Air Conditioner", appliance.get_name(), appliance.get_hours_used(), appliance.get_power_rating()])
 
 choice = ""
 
