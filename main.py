@@ -1,14 +1,18 @@
 import csv
 from appliances import Fridge, AirConditioner
 
+
 def load_data():
+
     loaded_appliances = []
 
     try:
         with open("data.csv", mode="r", newline="") as file:
+
             reader = csv.reader(file)
 
             for row in reader:
+
                 if len(row) < 4:
                     continue
 
@@ -17,11 +21,9 @@ def load_data():
                 hoursUsed = float(row[2])
                 powerRating = float(row[3])
 
-                if appliance_type == "Fridge":
-                    loaded_appliances.append(Fridge(name, hoursUsed, powerRating))
+                if appliance_type == "Fridge":loaded_appliances.append(Fridge(name, hoursUsed, powerRating))
 
-                elif appliance_type == "Air Conditioner":
-                    loaded_appliances.append(AirConditioner(name, hoursUsed, powerRating))
+                elif appliance_type == "Air Conditioner":loaded_appliances.append(AirConditioner(name, hoursUsed, powerRating))
 
     except FileNotFoundError:
         print("No existing data found.")
@@ -31,6 +33,7 @@ def load_data():
 
 appliances = load_data()
 
+
 def save_data():
 
     with open("data.csv", mode="w", newline="") as file:
@@ -38,11 +41,14 @@ def save_data():
         writer = csv.writer(file)
 
         for appliance in appliances:
+
             if isinstance(appliance, Fridge):
-                writer.writerow(["Fridge", appliance.get_name(), appliance.get_hours_used(),appliance.get_power_rating()])
+
+                writer.writerow(["Fridge",appliance.get_name(),appliance.get_hours_used(),appliance.get_power_rating()])
 
             elif isinstance(appliance, AirConditioner):
-                writer.writerow([ "Air Conditioner",appliance.get_name(),appliance.get_hours_used(),appliance.get_power_rating()])
+
+                writer.writerow(["Air Conditioner", appliance.get_name(),appliance.get_hours_used(),appliance.get_power_rating()])
 
 
 choice = ""
@@ -103,11 +109,12 @@ while choice != "6":
             print("Air Conditioner added.")
 
         else:
-            print("Invalid appliance type. Please try again.")
+            print("Invalid appliance type.")
 
     elif choice == "2":
 
         if len(appliances) == 0:
+
             print("No appliances added yet.")
 
         else:
@@ -127,6 +134,7 @@ while choice != "6":
         for appliance in appliances:
 
             if appliance.get_name() == name:
+
                 appliance.display_info()
                 found = True
 
@@ -164,14 +172,23 @@ while choice != "6":
     elif choice == "5":
 
         if len(appliances) == 0:
+
             print("No appliances added yet.")
 
         else:
 
+            electricityRate = 8
+
             for appliance in appliances:
+
                 energyConsumption = appliance.calculate_energy()
 
-                print(appliance.get_name(),"-",energyConsumption,"kWh")
+                cost = energyConsumption * electricityRate
+
+                print("Name:", appliance.get_name())
+                print("Energy Consumption:", energyConsumption, "kWh")
+                print("Cost: Rs", cost)
+                print()
 
     elif choice == "6":
 
@@ -182,4 +199,3 @@ while choice != "6":
 
     else:
         print("Invalid choice.")
- 
