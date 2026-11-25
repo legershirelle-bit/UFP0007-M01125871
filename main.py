@@ -1,6 +1,17 @@
+import csv
 from appliances import Fridge, AirConditioner
 
 appliances = []
+def save_data():
+    with open("data.csv", mode="w", newline="") as file:
+        
+        writer = csv.writer(file)
+
+        for appliance in appliances:
+            if isinstance(appliance, Fridge):
+                writer.writerow(["Fridge", appliance.get_name()])
+            elif isinstance(appliance, AirConditioner):
+                writer.writerow(["Air Conditioner", appliance.get_name()])
 
 choice = ""
 
@@ -110,6 +121,9 @@ while choice != "6":
                 print(appliance.get_name(), "-", energyConsumption, "kWh")
 
     elif choice == "6":
+        save_data()
+
+        print("Data saved.")
         print("See you!")
 
     else:
