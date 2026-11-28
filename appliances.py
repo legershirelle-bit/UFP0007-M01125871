@@ -40,7 +40,3 @@ class AirConditioner(Appliance):
     def display_info(self):
         print("--- AIR CONDITIONER ---")
         super().display_info()
- 
-
-
-

@@ -21,9 +21,15 @@ def load_data():
                 hoursUsed = float(row[2])
                 powerRating = float(row[3])
 
-                if appliance_type == "Fridge":loaded_appliances.append(Fridge(name, hoursUsed, powerRating))
+                if appliance_type == "Fridge":
+                    loaded_appliances.append(
+                        Fridge(name, hoursUsed, powerRating)
+                    )
 
-                elif appliance_type == "Air Conditioner":loaded_appliances.append(AirConditioner(name, hoursUsed, powerRating))
+                elif appliance_type == "Air Conditioner":
+                    loaded_appliances.append(
+                        AirConditioner(name, hoursUsed, powerRating)
+                    )
 
     except FileNotFoundError:
         print("No existing data found.")
@@ -44,11 +50,21 @@ def save_data():
 
             if isinstance(appliance, Fridge):
 
-                writer.writerow(["Fridge",appliance.get_name(),appliance.get_hours_used(),appliance.get_power_rating()])
+                writer.writerow([
+                    "Fridge",
+                    appliance.get_name(),
+                    appliance.get_hours_used(),
+                    appliance.get_power_rating()
+                ])
 
             elif isinstance(appliance, AirConditioner):
 
-                writer.writerow(["Air Conditioner", appliance.get_name(),appliance.get_hours_used(),appliance.get_power_rating()])
+                writer.writerow([
+                    "Air Conditioner",
+                    appliance.get_name(),
+                    appliance.get_hours_used(),
+                    appliance.get_power_rating()
+                ])
 
 
 choice = ""
